@@ -1,8 +1,8 @@
-import type { Drink } from "../Drink";
+import type { Drink } from '../Drink'
 
 type StaticCardProps = {
-    drink: Drink;
-};
+    drink: Drink
+}
 
 export default function StaticCard({ drink }: StaticCardProps) {
     return (
@@ -14,14 +14,14 @@ export default function StaticCard({ drink }: StaticCardProps) {
                     <input
                         type="text"
                         placeholder="Ingredient"
-                        value={ingredient || ""}
+                        value={ingredient || ''}
                         disabled
                         className=" p-2 rounded-md w-64"
                     />
                     <input
                         type="text"
                         placeholder=""
-                        value={measure || ""}
+                        value={measure || ''}
                         disabled
                         className=" p-2 rounded-md w-64"
                     />

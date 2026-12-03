@@ -1,8 +1,8 @@
-import type { Drink } from "../Drink"
+import type { Drink } from '../Drink'
 
 type DynamicCardProps = {
-    drink: Drink;
-};
+    drink: Drink
+}
 
 export default function DynamicCard({ drink }: DynamicCardProps) {
     return (
@@ -13,15 +13,15 @@ export default function DynamicCard({ drink }: DynamicCardProps) {
                     <input
                         type="text"
                         placeholder="Ingredient"
-                        defaultValue={ingredient || ""}
-                        
+                        defaultValue={ingredient || ''}
+
                         className="border border-gray-300 p-2 rounded-md w-64"
                     />
                     <input
                         type="text"
                         placeholder="Quantity"
-                        defaultValue={measure || ""}
-                        
+                        defaultValue={measure || ''}
+
                         className="border border-gray-300 p-2 rounded-md w-40"
                     />
                 </div>

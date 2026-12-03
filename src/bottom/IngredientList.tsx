@@ -1,12 +1,12 @@
-import DynamicCard from "./DynamicCard";
-import StaticCard from "../top/StaticCard";
-import { useSearchStore } from "../searchStore";
-import { useQuery } from "@tanstack/react-query";
-import fetchData from "../fetchData";
+import DynamicCard from './DynamicCard'
+import StaticCard from '../top/StaticCard'
+import { useSearchStore } from '../searchStore'
+import { useQuery } from '@tanstack/react-query'
+import fetchData from '../fetchData'
 
 type IngredientListProps = {
-    variant: "static" | "dynamic";
-};
+    variant: 'static' | 'dynamic'
+}
 
 export default function IngredientList({ variant }: IngredientListProps) {
     const query = useSearchStore((state) => state.query)
@@ -22,9 +22,8 @@ export default function IngredientList({ variant }: IngredientListProps) {
         return <p>Error occurred while fetching data.</p>
     }
     const drink = data?.drinks?.[0]
-    const Card = variant === "static" ? StaticCard : DynamicCard;
+    const Card = variant === 'static' ? StaticCard : DynamicCard
     return (
-
         <div className="flex flex-col gap-2">
             {drink && <Card drink={drink} />}
         </div>

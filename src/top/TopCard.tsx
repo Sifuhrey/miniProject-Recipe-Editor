@@ -1,4 +1,4 @@
-import IngredientList from "../bottom/IngredientList";
+import IngredientList from '../bottom/IngredientList'
 
 export default function TopCard() {
     return (

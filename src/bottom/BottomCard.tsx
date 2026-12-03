@@ -1,5 +1,5 @@
-import IngredientList from "./IngredientList";
-import SearchForm from "./SearchForm";
+import IngredientList from './IngredientList'
+import SearchForm from './SearchForm'
 
 export default function BottomCard() {
     return (
