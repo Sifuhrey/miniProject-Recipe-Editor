@@ -16,7 +16,14 @@ export default function IngredientList({ variant }: IngredientListProps) {
         enabled: query.trim().length > 0,
     })
     if (isLoading) {
-        return <p>Loading...</p>
+        return <div className="flex items-center justify-center h-32 gap-4 ">
+            <p className=" ">Loading...</p>
+            <div
+                className="w-8 h-8 border-2 border-blue-500
+                        border-t-transparent rounded-full 
+                        animate-spin"
+            ></div>
+        </div>
     }
     if (isError) {
         return <p>Error occurred while fetching data.</p>
