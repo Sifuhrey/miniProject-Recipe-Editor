@@ -15,7 +15,7 @@ export default function IngredientList({ variant }: IngredientListProps) {
         queryFn: () => fetchDrinks(query),
         enabled: query.trim().length > 0,
     })
-    if (isLoading) {
+    if (isLoading && variant === 'dynamic') {
         return <div className="flex items-center justify-center h-32 gap-4 ">
             <p className=" ">Loading...</p>
             <div
@@ -29,7 +29,7 @@ export default function IngredientList({ variant }: IngredientListProps) {
         return <p>Error occurred while fetching data.</p>
     }
     const drink = data?.drinks?.[0]
-    if (!drink) {
+    if (!drink && variant === 'dynamic') {
         return <p>{query.trim() ? 'Drink not found' : 'Choose drink first'}</p>
     }
     const Card = variant === 'static' ? StaticCard : DynamicCard
