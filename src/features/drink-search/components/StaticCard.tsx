@@ -27,7 +27,11 @@ export default function StaticCard({ drink }: StaticCardProps) {
                     />
                 </div>
             ))}
-            <p></p>
+            <div className="flex flex-row justify-between items-center px-6">
+            <p className="text-xl font-semibold">Total ingredients: </p>
+            <p className="text-xl font-semibold"> {drink.ingredients.length}</p>
+
+            </div>
         </div>
     )
 }

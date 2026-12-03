@@ -8,14 +8,14 @@ export default function SearchForm() {
 
     return (
         <form
-            className="flex items-center"
+            className="flex md:flex-row flex-col gap-2 items-center"
             onSubmit={(e) => {
                 e.preventDefault()
                 setQuery(localQuery)
             }}
         >
             <input
-                className="border border-gray-300 rounded-md py-2 px-4 "
+                className="border border-gray-300 rounded-md py-2 max-md:w-full px-4 "
                 placeholder="Search..."
                 value={localQuery}
                 onChange={(e) => {
@@ -24,7 +24,7 @@ export default function SearchForm() {
             />
             <button
                 type="submit"
-                className="bg-white text-blue-700 flex items-center gap-2 border border-blue-700 rounded-md py-2 px-4 ml-2"
+                className="bg-white text-blue-700 hover:text-white flex max-md:w-full items-center max-md:justify-center transition gap-2 border hover:bg-blue-700 border-blue-700 rounded-md py-2 px-4 ml-2"
             >
                 <img src={globeIcon} alt="Search" />
                 <p>Cari</p>
