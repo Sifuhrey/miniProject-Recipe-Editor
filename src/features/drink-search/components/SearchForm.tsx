@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useSearchStore } from '../searchStore'
+import { useSearchStore } from '../model/searchStore'
 import globeIcon from '../assets/globe.svg'
 
 export default function SearchForm() {

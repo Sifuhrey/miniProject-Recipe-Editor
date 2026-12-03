@@ -1,8 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import BottomCard from '../bottom/BottomCard'
-import Title from '../Title'
-import TopCard from '../top/TopCard'
-import cocktailBackground from '../assets/bg_cocktail.jpg'
+import { BottomCard, TopCard } from '../features/drink-search'
+import Title from '../shared/components/Title'
+import cocktailBackground from '../features/drink-search/assets/bg_cocktail.jpg'
 
 function App() {
     const queryClient = new QueryClient()

@@ -1,4 +1,4 @@
-import type { Drink, Ingredient } from './Drink'
+import type { Drink, Ingredient } from '../model/types'
 
 type ApiDrink = {
     strDrink: string
@@ -6,7 +6,7 @@ type ApiDrink = {
     [key: `strMeasure${number}`]: string | null
 }
 
-export default async function fetchData(
+export default async function fetchDrinks(
     query: string
 ): Promise<{ drinks: Drink[] }> {
     const url = `https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${encodeURIComponent(query)}`

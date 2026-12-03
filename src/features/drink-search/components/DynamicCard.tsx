@@ -1,4 +1,4 @@
-import type { Drink } from '../Drink'
+import type { Drink } from '../model/types'
 
 type DynamicCardProps = {
     drink: Drink

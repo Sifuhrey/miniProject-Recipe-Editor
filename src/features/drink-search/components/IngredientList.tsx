@@ -1,8 +1,8 @@
 import DynamicCard from './DynamicCard'
-import StaticCard from '../top/StaticCard'
-import { useSearchStore } from '../searchStore'
+import StaticCard from './StaticCard'
+import { useSearchStore } from '../model/searchStore'
 import { useQuery } from '@tanstack/react-query'
-import fetchData from '../fetchData'
+import fetchDrinks from '../api/fetchDrinks'
 
 type IngredientListProps = {
     variant: 'static' | 'dynamic'
@@ -12,7 +12,7 @@ export default function IngredientList({ variant }: IngredientListProps) {
     const query = useSearchStore((state) => state.query)
     const { data, isLoading, isError } = useQuery({
         queryKey: ['drinks', query],
-        queryFn: () => fetchData(query),
+        queryFn: () => fetchDrinks(query),
         enabled: query.trim().length > 0,
     })
     if (isLoading) {
