@@ -27,6 +27,7 @@ export default function StaticCard({ drink }: StaticCardProps) {
                     />
                 </div>
             ))}
+            <p></p>
         </div>
     )
 }

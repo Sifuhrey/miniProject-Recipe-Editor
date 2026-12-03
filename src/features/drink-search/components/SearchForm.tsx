@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { useSearchStore } from '../model/searchStore'
 import globeIcon from '../assets/globe.svg'
+import { useSearchStore } from '../model/searchStore'
 
 export default function SearchForm() {
     const setQuery = useSearchStore((state) => state.setQuery)
