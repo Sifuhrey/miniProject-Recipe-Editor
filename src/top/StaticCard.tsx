@@ -1,0 +1,32 @@
+import type { Drink } from "../Drink";
+
+type StaticCardProps = {
+    drink: Drink;
+};
+
+export default function StaticCard({ drink }: StaticCardProps) {
+    return (
+        <div className="flex flex-col gap-2">
+            <p className="font-semibold">{drink.strDrink}</p>
+            {drink.ingredients.map(({ ingredient, measure }, index) => (
+                <div key={index} className="flex items-center gap-2 ">
+                    <span className="w-5 text-right">{index + 1}.</span>
+                    <input
+                        type="text"
+                        placeholder="Ingredient"
+                        value={ingredient || ""}
+                        disabled
+                        className=" p-2 rounded-md w-64"
+                    />
+                    <input
+                        type="text"
+                        placeholder=""
+                        value={measure || ""}
+                        disabled
+                        className=" p-2 rounded-md w-64"
+                    />
+                </div>
+            ))}
+        </div>
+    )
+}

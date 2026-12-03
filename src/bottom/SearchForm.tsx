@@ -1,25 +1,24 @@
-
+import { useState } from "react";
 import { useSearchStore } from "../searchStore";
 
 export default function SearchForm() {
-    const query = useSearchStore((state) => state.query);
     const setQuery = useSearchStore((state) => state.setQuery);
-    
+    const [localQuery, setLocalQuery] = useState("");
 
     return (
         <form
             className="flex items-center"
             onSubmit={(e) => {
                 e.preventDefault();
-                setQuery(query);
+                setQuery(localQuery);
             }}
         >
             <input
                 className="border border-gray-300 rounded-md py-2 px-4 "
                 placeholder="Search..."
-                value={query}
+                value={localQuery}
                 onChange={(e) => {
-                    setQuery(e.target.value)
+                    setLocalQuery(e.target.value);
                 }}
             />
             <button
