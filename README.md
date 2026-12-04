@@ -1,73 +1,58 @@
-# React + TypeScript + Vite
+﻿# Recipe Editor
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small React app for looking up cocktails and editing their ingredient list. Search for a drink by name, view its ingredients and measurements, then edit the values in the editor.
 
-Currently, two official plugins are available:
+Drink data comes from [TheCocktailDB](https://www.thecocktaildb.com/). The app currently displays the first result returned by the search. Edits are held in the browser's in-memory state; they are not saved to a database or sent back to the cocktail API.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Search cocktails by name.
+- View the selected cocktail's ingredient list and total ingredient count.
+- Edit ingredient names and quantities in the editor.
+- Show loading, empty-search, not-found, and request-error states.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+- React 19 and TypeScript
+- Vite
+- TanStack Query for fetching and caching search results
+- Zustand for search and ingredient state
+- Tailwind CSS 4
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting started
 
-```js
-export default defineConfig([
-    globalIgnores(['dist']),
-    {
-        files: ['**/*.{ts,tsx}'],
-        extends: [
-            // Other configs...
+You'll need Node.js and npm installed.
 
-            // Remove tseslint.configs.recommended and replace with this
-            tseslint.configs.recommendedTypeChecked,
-            // Alternatively, use this for stricter rules
-            tseslint.configs.strictTypeChecked,
-            // Optionally, add this for stylistic rules
-            tseslint.configs.stylisticTypeChecked,
-
-            // Other configs...
-        ],
-        languageOptions: {
-            parserOptions: {
-                project: ['./tsconfig.node.json', './tsconfig.app.json'],
-                tsconfigRootDir: import.meta.dirname,
-            },
-            // other options...
-        },
-    },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Open the local URL printed by Vite in your terminal.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Available commands
 
-export default defineConfig([
-    globalIgnores(['dist']),
-    {
-        files: ['**/*.{ts,tsx}'],
-        extends: [
-            // Other configs...
-            // Enable lint rules for React
-            reactX.configs['recommended-typescript'],
-            // Enable lint rules for React DOM
-            reactDom.configs.recommended,
-        ],
-        languageOptions: {
-            parserOptions: {
-                project: ['./tsconfig.node.json', './tsconfig.app.json'],
-                tsconfigRootDir: import.meta.dirname,
-            },
-            // other options...
-        },
-    },
-])
+```bash
+npm run dev       # Start the development server
+npm run build     # Type-check and create a production build in dist/
+npm run preview   # Preview the production build locally
+npm run lint      # Run ESLint
 ```
+
+## Project structure
+
+```text
+src/
+├── app/                       # Main application component and global styles
+├── features/drink-search/
+│   ├── api/                   # TheCocktailDB request and response mapping
+│   ├── assets/                # Cocktail search feature images and icons
+│   ├── components/            # Search form and ingredient display/editor
+│   └── model/                 # Drink types and Zustand stores
+├── shared/components/         # Components shared across features
+└── main.tsx                   # React application entry point
+```
+
+## Search behavior
+
+Submitting the search form updates the query used by TanStack Query. The app requests matching drinks from TheCocktailDB's name-search endpoint, then maps the drink name and up to 15 ingredient/measurement pairs into the app's data model. Blank ingredient entries are omitted. The static and editable ingredient panels both use the first result.
