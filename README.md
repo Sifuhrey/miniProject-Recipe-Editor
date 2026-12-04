@@ -2,6 +2,8 @@
 
 A small React app for looking up cocktails and editing their ingredient list. Search for a drink by name, view its ingredients and measurements, then edit the values in the editor.
 
+Live app: [mini-project-recipe-editor.vercel.app](https://mini-project-recipe-editor.vercel.app/)
+
 Drink data comes from [TheCocktailDB](https://www.thecocktaildb.com/). The app currently displays the first result returned by the search. Edits are held in the browser's in-memory state; they are not saved to a database or sent back to the cocktail API.
 
 ## Features
