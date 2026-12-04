@@ -27,9 +27,7 @@ export default async function fetchDrinks(
             (item): item is Ingredient =>
                 item.ingredient !== null && item.ingredient.trim() !== ''
         )
-
         return { strDrink: rawDrink.strDrink, ingredients }
     })
-
     return { drinks }
 }

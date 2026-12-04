@@ -8,7 +8,7 @@ type StaticCardProps = {
 export default function StaticCard({ drink }: StaticCardProps) {
     const ingredients = useIngredientStore((state) => state.ingredients)
     return (
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 bg-white border border-gray-300 p-2">
             <p className="font-semibold">{drink.strDrink}</p>
             {ingredients.map(({ ingredient, measure }, index) => (
                 <div key={index} className="flex items-center gap-2 ">
@@ -29,7 +29,7 @@ export default function StaticCard({ drink }: StaticCardProps) {
                     />
                 </div>
             ))}
-            <div className="flex flex-row justify-between items-center px-6">
+            <div className="flex flex-row justify-evenly items-center px-6">
                 <p className="text-xl font-semibold">Total ingredients: </p>
                 <p className="text-xl font-semibold">
                     {' '}
