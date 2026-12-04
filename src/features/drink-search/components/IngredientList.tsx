@@ -27,7 +27,7 @@ export default function IngredientList({ variant }: IngredientListProps) {
     if (isLoading && variant === 'dynamic') {
         return (
             <div className="flex items-center justify-center h-32 gap-4 ">
-                <p className=" ">Loading...</p>
+                <p className="text-gray-900 dark:text-white">Loading...</p>
                 <div
                     className="w-8 h-8 border-2 border-blue-500
                         border-t-transparent rounded-full 
@@ -37,15 +37,19 @@ export default function IngredientList({ variant }: IngredientListProps) {
         )
     }
     if (isError) {
-        return <p>Error occurred while fetching data.</p>
+        return <p className="text-gray-900 dark:text-white">Error occurred while fetching data.</p>
     }
 
     if (!drink && variant === 'dynamic') {
-        return <p>{query.trim() ? 'Drink not found' : 'Choose drink first'}</p>
+        return (
+            <p className="text-gray-900 dark:text-white">
+                {query.trim() ? 'Drink not found' : 'Choose drink first'}
+            </p>
+        )
     }
     const Card = variant === 'static' ? StaticCard : DynamicCard
     return (
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 text-gray-900 dark:text-white">
             {drink && <Card drink={drink} />}
         </div>
     )

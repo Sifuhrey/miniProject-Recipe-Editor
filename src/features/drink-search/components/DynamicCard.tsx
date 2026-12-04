@@ -12,7 +12,7 @@ export default function DynamicCard({ drink }: DynamicCardProps) {
     )
     return (
         <div className="flex flex-col gap-2">
-            <p className="font-semibold">{drink.strDrink}</p>
+            <p className="font-semibold text-gray-900 dark:text-white">{drink.strDrink}</p>
             {ingredients.map(({ ingredient, measure }, index) => (
                 <div key={index} className="flex gap-2">
                     <input
@@ -26,7 +26,7 @@ export default function DynamicCard({ drink }: DynamicCardProps) {
                                 e.target.value
                             )
                         }
-                        className="border border-gray-300 p-2 rounded-md w-64"
+                        className="bg-white dark:bg-slate-800 text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 border border-gray-300 dark:border-slate-600 p-2 rounded-md w-64"
                     />
                     <input
                         type="text"
@@ -35,7 +35,7 @@ export default function DynamicCard({ drink }: DynamicCardProps) {
                         onChange={(e) =>
                             updateIngredient(index, 'measure', e.target.value)
                         }
-                        className="border border-gray-300 p-2 rounded-md w-40"
+                        className="bg-white dark:bg-slate-800 text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 border border-gray-300 dark:border-slate-600 p-2 rounded-md w-40"
                     />
                 </div>
             ))}
