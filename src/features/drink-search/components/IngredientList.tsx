@@ -28,9 +28,7 @@ export default function IngredientList({ variant }: IngredientListProps) {
     if (isLoading && variant === 'dynamic') {
         return (
             <div className="flex items-center justify-center h-32 gap-4 ">
-                <Typography component="p" >
-                    Loading...
-                </Typography>
+                <Typography component="p">Loading...</Typography>
                 <div
                     className="w-8 h-8 border-2 border-blue-500
                         border-t-transparent rounded-full 
