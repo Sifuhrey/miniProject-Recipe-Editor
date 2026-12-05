@@ -19,6 +19,7 @@ Drink data comes from [TheCocktailDB](https://www.thecocktaildb.com/). The app c
 - Vite
 - TanStack Query for fetching and caching search results
 - Zustand for search and ingredient state
+- Material UI for cards, buttons, input fields, and typography
 - Tailwind CSS 4
 
 ## Getting started
@@ -57,4 +58,4 @@ src/
 
 ## Search behavior
 
-Submitting the search form updates the query used by TanStack Query. The app requests matching drinks from TheCocktailDB's name-search endpoint, then maps the drink name and up to 15 ingredient/measurement pairs into the app's data model. Blank ingredient entries are omitted. The static and editable ingredient panels both use the first result.
+Submitting the search form updates the query used by TanStack Query. The app requests matching drinks from TheCocktailDB's name-search endpoint, then maps the drink name and up to 15 ingredient/measurement pairs into the app's data model. Blank ingredient entries are omitted. The static and editable ingredient panels both use the first result. Material UI provides the search controls, editable fields, content card, and title typography.
