@@ -5,6 +5,7 @@ import DynamicCard from './DynamicCard'
 import StaticCard from './StaticCard'
 import { useIngredientStore } from '../model/ingredientStore'
 import { useEffect } from 'react'
+import { Typography } from '@mui/material'
 
 type IngredientListProps = {
     variant: 'static' | 'dynamic'
@@ -27,7 +28,9 @@ export default function IngredientList({ variant }: IngredientListProps) {
     if (isLoading && variant === 'dynamic') {
         return (
             <div className="flex items-center justify-center h-32 gap-4 ">
-                <p className="text-gray-900 dark:text-white">Loading...</p>
+                <Typography component="p" >
+                    Loading...
+                </Typography>
                 <div
                     className="w-8 h-8 border-2 border-blue-500
                         border-t-transparent rounded-full 
@@ -37,19 +40,23 @@ export default function IngredientList({ variant }: IngredientListProps) {
         )
     }
     if (isError) {
-        return <p className="text-gray-900 dark:text-white">Error occurred while fetching data.</p>
+        return (
+            <Typography component="p">
+                Error occurred while fetching data.
+            </Typography>
+        )
     }
 
     if (!drink && variant === 'dynamic') {
         return (
-            <p className="text-gray-900 dark:text-white">
+            <Typography component="p">
                 {query.trim() ? 'Drink not found' : 'Choose drink first'}
-            </p>
+            </Typography>
         )
     }
     const Card = variant === 'static' ? StaticCard : DynamicCard
     return (
-        <div className="flex flex-col gap-2 text-gray-900 dark:text-white">
+        <div className="flex flex-col gap-2 ">
             {drink && <Card drink={drink} />}
         </div>
     )
