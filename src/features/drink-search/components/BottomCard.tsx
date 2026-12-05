@@ -1,11 +1,25 @@
 import IngredientList from './IngredientList'
 import SearchForm from './SearchForm'
+import { Card } from '@mui/material'
 
 export default function BottomCard() {
     return (
-        <div className="bg-white dark:bg-slate-800 text-gray-900 dark:text-white p-4 shadow-2xl rounded-2xl gap-8 flex flex-col border border-emerald-600 dark:border-emerald-400">
+        <Card
+            elevation={24}
+            sx={(theme) => ({
+                color: 'text.primary',
+                p: 2,
+                borderRadius: 4,
+                gap: 4,
+                display: 'flex',
+                flexDirection: 'column',
+                border: 1,
+                borderColor:
+                    theme.palette.mode === 'dark' ? '#34d399' : '#059669',
+            })}
+        >
             <SearchForm />
             <IngredientList variant="dynamic" />
-        </div>
+        </Card>
     )
 }

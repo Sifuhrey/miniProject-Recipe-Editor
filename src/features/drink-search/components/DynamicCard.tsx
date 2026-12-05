@@ -1,6 +1,6 @@
 import { useIngredientStore } from '../model/ingredientStore'
 import type { Drink } from '../model/types'
-import { TextField, Typography } from '@mui/material'
+import { Box, TextField, Typography } from '@mui/material'
 
 type DynamicCardProps = {
     drink: Drink
@@ -12,7 +12,7 @@ export default function DynamicCard({ drink }: DynamicCardProps) {
         (state) => state.updateIngredient
     )
     return (
-        <div className="flex flex-col gap-4">
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
             <Typography>{drink.strDrink}</Typography>
             {ingredients.map(({ ingredient, measure }, index) => (
                 <div key={index} className="flex gap-2">
@@ -40,6 +40,6 @@ export default function DynamicCard({ drink }: DynamicCardProps) {
                     />
                 </div>
             ))}
-        </div>
+        </Box>
     )
 }
