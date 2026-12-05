@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { BottomCard, TopCard } from '../features/drink-search'
+import BottomCard from '../features/drink-search/components/BottomCard'
+import TopCard from '../features/drink-search/components/TopCard'
 import cocktailBackground from '../features/drink-search/assets/bg_cocktail.jpg'
 import Title from '../shared/components/Title'
 import { ThemeProvider, createTheme } from '@mui/material/styles'
