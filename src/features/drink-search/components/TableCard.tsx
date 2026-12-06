@@ -11,11 +11,11 @@ import {
 } from '@mui/material'
 import { Typography } from '@mui/material'
 
-type StaticCardProps = {
+type TableCardProps = {
     drink: Drink
 }
 
-export default function StaticCard({ drink }: StaticCardProps) {
+export default function TableCard({ drink }: TableCardProps) {
     const ingredients = useIngredientStore((state) => state.ingredients)
     return (
         <TableContainer component={Paper}>

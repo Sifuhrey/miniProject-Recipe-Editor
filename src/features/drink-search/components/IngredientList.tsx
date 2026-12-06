@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import fetchDrinks from '../api/fetchDrinks'
 import { useSearchStore } from '../model/searchStore'
-import DynamicCard from './DynamicCard'
-import StaticCard from './StaticCard'
+import EditableCard from './EditableCard'
+import TableCard from './TableCard'
 import { useIngredientStore } from '../model/ingredientStore'
 import { useEffect } from 'react'
 import { Typography } from '@mui/material'
@@ -52,7 +52,7 @@ export default function IngredientList({ variant }: IngredientListProps) {
             </Typography>
         )
     }
-    const Card = variant === 'static' ? StaticCard : DynamicCard
+    const Card = variant === 'static' ? TableCard : EditableCard
     return (
         <div className="flex flex-col gap-2 ">
             {drink && <Card drink={drink} />}

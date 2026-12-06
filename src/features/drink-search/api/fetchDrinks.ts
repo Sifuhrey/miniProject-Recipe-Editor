@@ -14,7 +14,6 @@ export default async function fetchDrinks(
     if (!response.ok) {
         throw new Error('Failed to fetch drinks')
     }
-
     const data = (await response.json()) as { drinks: ApiDrink[] | null }
     const drinks = (data.drinks ?? []).map((rawDrink): Drink => {
         const ingredients: Ingredient[] = Array.from(

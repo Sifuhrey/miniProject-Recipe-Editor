@@ -7,7 +7,6 @@ export default function BottomCard() {
         <Card
             elevation={24}
             sx={(theme) => ({
-                color: 'text.primary',
                 p: 2,
                 borderRadius: 4,
                 gap: 4,

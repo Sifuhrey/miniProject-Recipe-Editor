@@ -2,11 +2,11 @@ import { useIngredientStore } from '../model/ingredientStore'
 import type { Drink } from '../model/types'
 import { Box, TextField, Typography } from '@mui/material'
 
-type DynamicCardProps = {
+type EditableCardProps = {
     drink: Drink
 }
 
-export default function DynamicCard({ drink }: DynamicCardProps) {
+export default function EditableCard({ drink }: EditableCardProps) {
     const ingredients = useIngredientStore((state) => state.ingredients)
     const updateIngredient = useIngredientStore(
         (state) => state.updateIngredient
