@@ -1,6 +1,6 @@
+import { Box, TextField, Typography } from '@mui/material'
 import { useIngredientStore } from '../model/ingredientStore'
 import type { Drink } from '../model/types'
-import { Box, TextField, Typography } from '@mui/material'
 
 type EditableCardProps = {
     drink: Drink

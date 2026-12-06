@@ -1,8 +1,8 @@
-import { useState } from 'react'
 import LanguageIcon from '@mui/icons-material/Language'
-import { useSearchStore } from '../model/searchStore'
-import Button from '@mui/material/Button'
 import { TextField } from '@mui/material'
+import Button from '@mui/material/Button'
+import { useState } from 'react'
+import { useSearchStore } from '../model/searchStore'
 
 export default function SearchForm() {
     const setQuery = useSearchStore((state) => state.setQuery)

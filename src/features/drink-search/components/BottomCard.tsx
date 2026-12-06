@@ -1,6 +1,6 @@
+import { Card } from '@mui/material'
 import IngredientList from './IngredientList'
 import SearchForm from './SearchForm'
-import { Card } from '@mui/material'
 
 export default function BottomCard() {
     return (
