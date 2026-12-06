@@ -47,7 +47,7 @@ export default function TableCard({ drink }: TableCardProps) {
                     ))}
                     <TableRow>
                         <TableCell colSpan={2}>
-                            <Typography variant="subtitle1">
+                            <Typography variant="subtitle1" align="right">
                                 Total ingredients:
                             </Typography>
                         </TableCell>
