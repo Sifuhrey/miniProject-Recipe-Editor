@@ -5,7 +5,7 @@ import EditableCard from './EditableCard'
 import TableCard from './TableCard'
 import { useIngredientStore } from '../model/ingredientStore'
 import { useEffect } from 'react'
-import { Typography } from '@mui/material'
+import { CircularProgress, Typography } from '@mui/material'
 
 type IngredientListProps = {
     variant: 'static' | 'dynamic'
@@ -27,13 +27,9 @@ export default function IngredientList({ variant }: IngredientListProps) {
 
     if (isLoading && variant === 'dynamic') {
         return (
-            <div className="flex items-center justify-center h-32 gap-4 ">
-                <Typography component="p">Loading...</Typography>
-                <div
-                    className="w-8 h-8 border-2 border-blue-500
-                        border-t-transparent rounded-full 
-                        animate-spin"
-                ></div>
+            <div className="flex items-center justify-center gap-4 ">
+                <Typography component="p">Searching for "{query}"</Typography>
+                <CircularProgress />
             </div>
         )
     }
