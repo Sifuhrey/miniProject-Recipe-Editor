@@ -18,11 +18,6 @@ export default function SearchForm() {
         >
             <TextField
                 label="Drink Name"
-                sx={{
-                    '@media (max-width: 767px)': {
-                        width: '100%',
-                    },
-                }}
                 placeholder="Search..."
                 value={localQuery}
                 onChange={(e) => {
@@ -31,11 +26,6 @@ export default function SearchForm() {
             />
             <Button
                 variant="contained"
-                sx={{
-                    '@media (max-width: 767px)': {
-                        width: '100%',
-                    },
-                }}
                 type="submit"
             >
                 <LanguageIcon className="mr-2" />
