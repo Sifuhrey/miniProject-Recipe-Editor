@@ -1,26 +1,25 @@
-﻿# Recipe Editor
+# Recipe Editor
 
-A small React app for looking up cocktails and editing their ingredient list. Search for a drink by name, view its ingredients and measurements, then edit the values in the editor.
+A React app for searching cocktails and editing their ingredient names and measurements.
 
 Live app: [mini-project-recipe-editor.vercel.app](https://mini-project-recipe-editor.vercel.app/)
 
-Drink data comes from [TheCocktailDB](https://www.thecocktaildb.com/). The app currently displays the first result returned by the search. Edits are held in the browser's in-memory state; they are not saved to a database or sent back to the cocktail API.
+Cocktail data is fetched from [TheCocktailDB](https://www.thecocktaildb.com/). The app displays the first result from a name search. Ingredient edits live only in Redux state in the current browser session; they are not persisted or sent to TheCocktailDB.
 
 ## Features
 
 - Search cocktails by name.
-- View the selected cocktail's ingredient list and total ingredient count.
-- Edit ingredient names and quantities in the editor.
-- Show loading, empty-search, not-found, and request-error states.
+- Display the first matching cocktail and its ingredients and measurements.
+- Edit ingredient names and measurements in the editor; the ingredient table reflects those edits.
+- Show loading, choose-a-drink, not-found, and request-error states.
 
 ## Tech stack
 
 - React 19 and TypeScript
 - Vite
 - TanStack Query for fetching and caching search results
-- Zustand for search and ingredient state
-- Material UI for cards, buttons, input fields, and typography
-- Tailwind CSS 4
+- Redux Toolkit and React Redux for search and ingredient state
+- Material UI for the interface
 
 ## Getting started
 
@@ -46,16 +45,16 @@ npm run lint      # Run ESLint
 
 ```text
 src/
-├── app/                       # Main application component and global styles
+├── app/                       # App composition, Redux store, and typed hooks
 ├── features/drink-search/
 │   ├── api/                   # TheCocktailDB request and response mapping
-│   ├── assets/                # Cocktail search feature images and icons
-│   ├── components/            # Search form and ingredient display/editor
-│   └── model/                 # Drink types and Zustand stores
-├── shared/components/         # Components shared across features
+│   ├── assets/                # Search feature background image
+│   ├── components/            # Search form, ingredient table, and editor
+│   └── model/                 # Drink types and Redux slices
+├── shared/components/         # Shared UI components
 └── main.tsx                   # React application entry point
 ```
 
-## Search behavior
+## Search and editing behavior
 
-Submitting the search form updates the query used by TanStack Query. The app requests matching drinks from TheCocktailDB's name-search endpoint, then maps the drink name and up to 15 ingredient/measurement pairs into the app's data model. Blank ingredient entries are omitted. The static and editable ingredient panels both use the first result. Material UI provides the search controls, editable fields, content card, and title typography.
+Submitting the search form stores the search term in Redux. TanStack Query uses that term as its query key and calls TheCocktailDB's name-search endpoint. The response mapper keeps the drink name and up to 15 ingredient/measurement pairs, omitting entries with blank ingredient names. Both ingredient views use the first result. Selecting a result initializes the shared ingredient state; edits update that state and appear in both the table and editor. A new successful search replaces the ingredient state. No search term is sent until the form is submitted.
