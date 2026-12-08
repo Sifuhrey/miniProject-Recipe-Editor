@@ -2,17 +2,18 @@ import LanguageIcon from '@mui/icons-material/Language'
 import { Box, TextField } from '@mui/material'
 import Button from '@mui/material/Button'
 import { useState } from 'react'
-import { useSearchStore } from '../model/searchStore'
+import { useAppDispatch } from '../../../app/hooks'
+import { setQuery } from '../model/SearchSlice'
 
 export default function SearchForm() {
-    const setQuery = useSearchStore((state) => state.setQuery)
+    const dispatch = useAppDispatch()
     const [localQuery, setLocalQuery] = useState('')
 
     return (
         <form
             onSubmit={(e) => {
                 e.preventDefault()
-                setQuery(localQuery)
+                dispatch(setQuery(localQuery))
             }}
         >
             <Box

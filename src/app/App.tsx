@@ -5,6 +5,8 @@ import cocktailBackground from '../features/drink-search/assets/bg_cocktail.jpg'
 import BottomCard from '../features/drink-search/components/BottomCard'
 import IngredientList from '../features/drink-search/components/IngredientList'
 import Title from '../shared/components/Title'
+import { Provider } from 'react-redux'
+import { store } from './store'
 
 const theme = createTheme({
     colorSchemes: {
@@ -16,7 +18,7 @@ const queryClient = new QueryClient()
 function App() {
     return (
         <QueryClientProvider client={queryClient}>
-            <ThemeProvider theme={theme}>
+            <Provider store={store}>
                 <Box
                     sx={{
                         position: 'relative',
@@ -26,7 +28,7 @@ function App() {
                         flexDirection: 'column',
                         alignItems: 'center',
                         justifyContent: 'flex-start',
-                        p: 10,
+                      
                     }}
                 >
                     <Box
@@ -34,8 +36,9 @@ function App() {
                             position: 'absolute',
                             inset: 0,
                             backgroundImage: `url(${cocktailBackground})`,
-                            backgroundRepeat: 'repeat-y',
-                            backgroundSize: '100% auto',
+                            backgroundPosition: 'center',
+                            backgroundRepeat: 'no-repeat',
+                            backgroundSize: 'cover',
                             opacity: 0.6,
                         }}
                     />
@@ -46,14 +49,17 @@ function App() {
                             flexDirection: 'column',
                             alignItems: 'center',
                             gap: 6,
+                            p:10
                         }}
                     >
-                        <Title />
-                        <IngredientList variant="static" />
-                        <BottomCard />
+                        <ThemeProvider theme={theme}>
+                            <Title />
+                            <IngredientList variant="static" />
+                            <BottomCard />
+                        </ThemeProvider>
                     </Box>
                 </Box>
-            </ThemeProvider>
+            </Provider>
         </QueryClientProvider>
     )
 }

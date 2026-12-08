@@ -1,5 +1,6 @@
 import { Box, TextField, Typography } from '@mui/material'
-import { useIngredientStore } from '../model/ingredientStore'
+import { useAppDispatch, useAppSelector } from '../../../app/hooks'
+import { updateIngredient } from '../model/IngredientSlice'
 import type { Drink } from '../model/types'
 
 type EditableCardProps = {
@@ -7,10 +8,8 @@ type EditableCardProps = {
 }
 
 export default function EditableCard({ drink }: EditableCardProps) {
-    const ingredients = useIngredientStore((state) => state.ingredients)
-    const updateIngredient = useIngredientStore(
-        (state) => state.updateIngredient
-    )
+    const ingredients = useAppSelector((state) => state.ingredients)
+    const dispatch = useAppDispatch()
     return (
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
             <Typography>{drink.strDrink}</Typography>
@@ -22,10 +21,12 @@ export default function EditableCard({ drink }: EditableCardProps) {
                         placeholder="Ingredient"
                         value={ingredient}
                         onChange={(e) =>
-                            updateIngredient(
-                                index,
-                                'ingredient',
-                                e.target.value
+                            dispatch(
+                                updateIngredient({
+                                    index,
+                                    field: 'ingredient',
+                                    value: e.target.value,
+                                })
                             )
                         }
                     />
@@ -35,7 +36,13 @@ export default function EditableCard({ drink }: EditableCardProps) {
                         placeholder="Quantity"
                         value={measure ?? ''}
                         onChange={(e) =>
-                            updateIngredient(index, 'measure', e.target.value)
+                            dispatch(
+                                updateIngredient({
+                                    index,
+                                    field: 'measure',
+                                    value: e.target.value,
+                                })
+                            )
                         }
                     />
                 </Box>

@@ -1,4 +1,4 @@
-import { useIngredientStore } from '../model/ingredientStore'
+import { useAppSelector } from '../../../app/hooks'
 import type { Drink } from '../model/types'
 import {
     Paper,
@@ -16,7 +16,7 @@ type TableCardProps = {
 }
 
 export default function TableCard({ drink }: TableCardProps) {
-    const ingredients = useIngredientStore((state) => state.ingredients)
+    const ingredients = useAppSelector((state) => state.ingredients)
     return (
         <TableContainer component={Paper}>
             <Table

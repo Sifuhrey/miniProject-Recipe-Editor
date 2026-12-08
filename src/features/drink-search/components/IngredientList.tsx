@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
 import fetchDrinks from '../api/fetchDrinks'
-import { useSearchStore } from '../model/searchStore'
+import { useAppDispatch, useAppSelector } from '../../../app/hooks'
+import { setIngredients } from '../model/IngredientSlice'
 import EditableCard from './EditableCard'
 import TableCard from './TableCard'
-import { useIngredientStore } from '../model/ingredientStore'
 import { useEffect } from 'react'
 import { Box, CircularProgress, Typography } from '@mui/material'
 
@@ -12,8 +12,8 @@ type IngredientListProps = {
 }
 
 export default function IngredientList({ variant }: IngredientListProps) {
-    const query = useSearchStore((state) => state.query)
-    const setIngredients = useIngredientStore((state) => state.setIngredients)
+    const query = useAppSelector((state) => state.search.query)
+    const dispatch = useAppDispatch()
     const { data, isLoading, isError } = useQuery({
         queryKey: ['drinks', query],
         queryFn: () => fetchDrinks(query),
@@ -22,8 +22,8 @@ export default function IngredientList({ variant }: IngredientListProps) {
     const drink = data?.drinks?.[0]
 
     useEffect(() => {
-        if (drink) setIngredients(drink.ingredients)
-    }, [drink, setIngredients])
+        if (drink) dispatch(setIngredients(drink.ingredients))
+    }, [drink, dispatch])
 
     if (isLoading && variant === 'dynamic') {
         return (
