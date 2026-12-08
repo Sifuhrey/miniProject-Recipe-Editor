@@ -5,7 +5,7 @@ import EditableCard from './EditableCard'
 import TableCard from './TableCard'
 import { useIngredientStore } from '../model/ingredientStore'
 import { useEffect } from 'react'
-import { CircularProgress, Typography } from '@mui/material'
+import { Box, CircularProgress, Typography } from '@mui/material'
 
 type IngredientListProps = {
     variant: 'static' | 'dynamic'
@@ -27,10 +27,17 @@ export default function IngredientList({ variant }: IngredientListProps) {
 
     if (isLoading && variant === 'dynamic') {
         return (
-            <div className="flex items-center justify-center gap-4 ">
+            <Box
+                sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 2,
+                }}
+            >
                 <Typography component="p">Searching for "{query}"</Typography>
                 <CircularProgress />
-            </div>
+            </Box>
         )
     }
     if (isError) {
@@ -50,8 +57,8 @@ export default function IngredientList({ variant }: IngredientListProps) {
     }
     const Card = variant === 'static' ? TableCard : EditableCard
     return (
-        <div className="flex flex-col gap-2 ">
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
             {drink && <Card drink={drink} />}
-        </div>
+        </Box>
     )
 }

@@ -1,5 +1,5 @@
 import LanguageIcon from '@mui/icons-material/Language'
-import { TextField } from '@mui/material'
+import { Box, TextField } from '@mui/material'
 import Button from '@mui/material/Button'
 import { useState } from 'react'
 import { useSearchStore } from '../model/searchStore'
@@ -10,27 +10,35 @@ export default function SearchForm() {
 
     return (
         <form
-            className="flex md:flex-row flex-col gap-2 items-center"
             onSubmit={(e) => {
                 e.preventDefault()
                 setQuery(localQuery)
             }}
         >
-            <TextField
-                label="Drink Name"
-                placeholder="Search..."
-                value={localQuery}
-                onChange={(e) => {
-                    setLocalQuery(e.target.value)
+            <Box
+                sx={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 1,
+                    alignItems: 'center',
+                    '@media (min-width: 48rem)': {
+                        flexDirection: 'row',
+                    },
                 }}
-            />
-            <Button
-                variant="contained"
-                type="submit"
             >
-                <LanguageIcon className="mr-2" />
-                Search
-            </Button>
+                <TextField
+                    label="Drink Name"
+                    placeholder="Search..."
+                    value={localQuery}
+                    onChange={(e) => {
+                        setLocalQuery(e.target.value)
+                    }}
+                />
+                <Button variant="contained" type="submit">
+                    <LanguageIcon sx={{ mr: 2 }} />
+                    Search
+                </Button>
+            </Box>
         </form>
     )
 }

@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import type { Ingredient } from './types'
 
-type ingredientStore = {
+type IngredientStore = {
     ingredients: Ingredient[]
     setIngredients: (ingredients: Ingredient[]) => void
     updateIngredient: (
@@ -11,7 +11,7 @@ type ingredientStore = {
     ) => void
 }
 
-export const useIngredientStore = create<ingredientStore>((set) => ({
+export const useIngredientStore = create<IngredientStore>((set) => ({
     ingredients: [],
     setIngredients: (ingredients) => set({ ingredients }),
     updateIngredient: (index, field, value) =>

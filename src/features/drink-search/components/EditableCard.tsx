@@ -15,7 +15,7 @@ export default function EditableCard({ drink }: EditableCardProps) {
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
             <Typography>{drink.strDrink}</Typography>
             {ingredients.map(({ ingredient, measure }, index) => (
-                <div key={index} className="flex gap-2">
+                <Box key={index} sx={{ display: 'flex', gap: 2 }}>
                     <TextField
                         label={`Ingredient ${index + 1}`}
                         variant="outlined"
@@ -38,7 +38,7 @@ export default function EditableCard({ drink }: EditableCardProps) {
                             updateIngredient(index, 'measure', e.target.value)
                         }
                     />
-                </div>
+                </Box>
             ))}
         </Box>
     )

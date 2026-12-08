@@ -1,3 +1,4 @@
+import { Box } from '@mui/material'
 import { ThemeProvider, createTheme } from '@mui/material/styles'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import cocktailBackground from '../features/drink-search/assets/bg_cocktail.jpg'
@@ -16,19 +17,42 @@ function App() {
     return (
         <QueryClientProvider client={queryClient}>
             <ThemeProvider theme={theme}>
-                <div className="relative flex min-h-screen w-full flex-col items-center justify-start p-20">
-                    <div
-                        className="absolute inset-0 bg-repeat-y bg-size-[100%_auto] opacity-60"
-                        style={{
+                <Box
+                    sx={{
+                        position: 'relative',
+                        display: 'flex',
+                        minHeight: '100vh',
+                        width: '100%',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'flex-start',
+                        p: 10,
+                    }}
+                >
+                    <Box
+                        sx={{
+                            position: 'absolute',
+                            inset: 0,
                             backgroundImage: `url(${cocktailBackground})`,
+                            backgroundRepeat: 'repeat-y',
+                            backgroundSize: '100% auto',
+                            opacity: 0.6,
                         }}
                     />
-                    <div className="relative flex flex-col items-center gap-12">
+                    <Box
+                        sx={{
+                            position: 'relative',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'center',
+                            gap: 6,
+                        }}
+                    >
                         <Title />
                         <IngredientList variant="static" />
                         <BottomCard />
-                    </div>
-                </div>
+                    </Box>
+                </Box>
             </ThemeProvider>
         </QueryClientProvider>
     )

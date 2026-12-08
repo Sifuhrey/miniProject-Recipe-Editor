@@ -1,8 +1,17 @@
-import { Typography } from '@mui/material'
+import { Box, Typography } from '@mui/material'
 
 export default function Title() {
     return (
-        <div className=" bg-black/20 px-12 md:px-32 py-2">
+        <Box
+            sx={{
+                backgroundColor: 'rgba(0, 0, 0, 0.2)',
+                px: 6,
+                py: 1,
+                '@media (min-width: 768px)': {
+                    px: 16,
+                },
+            }}
+        >
             <Typography
                 component="p"
                 sx={{
@@ -16,6 +25,6 @@ export default function Title() {
             >
                 RECIPE EDITOR
             </Typography>
-        </div>
+        </Box>
     )
 }
