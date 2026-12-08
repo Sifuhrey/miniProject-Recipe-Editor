@@ -29,7 +29,7 @@ export default function SearchForm() {
                 type="submit"
             >
                 <LanguageIcon className="mr-2" />
-                Cari
+                Search
             </Button>
         </form>
     )

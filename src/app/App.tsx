@@ -11,8 +11,8 @@ const theme = createTheme({
     },
 })
 
+const queryClient = new QueryClient()
 function App() {
-    const queryClient = new QueryClient()
     return (
         <QueryClientProvider client={queryClient}>
             <ThemeProvider theme={theme}>

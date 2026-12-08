@@ -1,11 +1,11 @@
 import { create } from 'zustand'
 
-interface searchStore {
+interface SearchStore {
     query: string
     setQuery: (query: string) => void
 }
 
-export const useSearchStore = create<searchStore>((set) => ({
+export const useSearchStore = create<SearchStore>((set) => ({
     query: '',
     setQuery: (query) => set({ query }),
 }))
