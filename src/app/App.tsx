@@ -28,7 +28,6 @@ function App() {
                         flexDirection: 'column',
                         alignItems: 'center',
                         justifyContent: 'flex-start',
-                      
                     }}
                 >
                     <Box
@@ -49,7 +48,7 @@ function App() {
                             flexDirection: 'column',
                             alignItems: 'center',
                             gap: 6,
-                            p:10
+                            p: 10,
                         }}
                     >
                         <ThemeProvider theme={theme}>
